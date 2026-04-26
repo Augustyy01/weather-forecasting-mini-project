@@ -112,18 +112,34 @@ function getWeather(city, lat, lon) {
 
 /* SEARCH */
 function searchCity() {
+
     const city = cityInput.value.trim();
-    if (!city) return;
+
+    if (!city) {
+        alert("Please enter a city name");
+        return;
+    }
 
     fetch(`https://api.openweathermap.org/geo/1.0/direct?q=${city}&limit=1&appid=${API_KEY}`)
     .then(res => res.json())
     .then(data => {
+
+        /* 🔥 ADD THIS CHECK */
+        if (!data || data.length === 0) {
+            alert("❌ City not found. Please enter a valid city.");
+            return;
+        }
+
         const { lat, lon, name } = data[0];
+
         addHistory(name);
         getWeather(name, lat, lon);
+
+    })
+    .catch(() => {
+        alert("⚠️ Error fetching city data");
     });
 }
-
 /* LOCATION */
 function getLocation() {
     navigator.geolocation.getCurrentPosition(pos => {
