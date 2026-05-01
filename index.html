@@ -4,65 +4,370 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Weather Forecast Dashboard</title>
+<title>Weather Dashboard Final Boss</title>
 
 <link rel="stylesheet" href="style.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <script src="script.js" defer></script>
 </head>
 
 <body>
 
-<header>
-<h1>Weather Forecast Dashboard</h1>
-<div id="clock"></div>
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
 
-<div class="top-controls">
-<button id="themeToggle">🌙</button>
-<button id="unitToggle">°C</button>
+<div class="logo">
+☁ Weather Dashboard
+</div>
+
+<div class="search-wrap">
+
+<input
+type="text"
+class="city-input"
+id="cityInput"
+placeholder="Search city / area / landmark">
+
+<button class="search-btn" id="mainSearchBtn">
+Search
+</button>
+
+<button class="lang-btn" id="langBtn">
+EN / ಕನ್ನಡ
+</button>
+
+</div>
+
+<div class="nav-actions">
+
+<button class="unit-btn" id="unitBtn">
+°C
+</button>
+
+<button class="theme-btn" id="themeBtn">
+🌙
+</button>
+
+<div class="pin-top-box">
+
+<input
+type="text"
+id="topPincodeInput"
+placeholder="Pincode"
+maxlength="6">
+
+<button id="topPincodeBtn">
+Go
+</button>
+
+</div>
+
 </div>
 
 </header>
 
-<div class="container">
+<!-- ================= MAIN LAYOUT ================= -->
+<div class="layout">
 
-<div class="sidebar">
-<h3>Search City</h3>
+<!-- ================= LEFT SIDEBAR ================= -->
+<aside class="sidebar">
 
-<input type="text" class="city-input" placeholder="Enter city name">
+<h3 id="sideTitle">
+Search
+</h3>
 
-<button class="search-btn">Search</button>
-<button class="location-btn">Use Current Location</button>
+<button class="side-btn search-btn" id="sideSearchBtn">
+Search
+</button>
 
-<div class="history">
-<h3>Search History</h3>
-<ul class="history-list"></ul>
+<button class="side-btn location-btn" id="locationBtn">
+Use Current Location
+</button>
+
+<!-- Previous Weather -->
+<div class="side-card toggle-card" id="prevToggle">
+
+<h4 id="prevHead">
+Previous Weather
+</h4>
+
+<p id="prevTap">
+Tap to View
+</p>
+
 </div>
+
+<div class="hidden-section hidden" id="prevSection">
+
+<div class="prev-slider" id="prevSlider">
+
+<!-- preload -->
+<div class="prev-item">--</div>
+<div class="prev-item">--</div>
+<div class="prev-item">--</div>
+
 </div>
 
-<div class="main">
+</div>
 
+<!-- Top Pincode -->
+<div class="side-card toggle-card" id="pinToggle">
+
+<h4 id="pinHead">
+Top Pincode
+</h4>
+
+<p id="pinTap">
+Tap to View
+</p>
+
+</div>
+
+<div class="hidden-section hidden" id="pinSection">
+
+<div class="pin-search-wrap">
+
+<input
+type="text"
+id="pinSearchInput"
+placeholder="Search place / pincode">
+
+<button id="pinSearchBtn">
+Go
+</button>
+
+</div>
+
+<div class="pin-list" id="pincodeList">
+
+<div class="pin-row">
+<span>Madikeri - 571201</span>
+<button>Copy</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- Hourly Forecast -->
+<div class="side-card toggle-card" id="hourToggle">
+
+<h4 id="hourHead">
+Hourly Forecast
+</h4>
+
+<p id="hourTap">
+Tap to View
+</p>
+
+</div>
+
+<div class="hidden-section hidden" id="hourSection">
+
+<div class="hour-slider" id="hourSlider">
+
+<div class="hour-item">--</div>
+<div class="hour-item">--</div>
+<div class="hour-item">--</div>
+
+</div>
+
+</div>
+
+<!-- Recent Search -->
+<div class="history-head">
+
+<h4 id="recentHead">
+Recent Search
+</h4>
+
+</div>
+
+<div class="history-list" id="historyList">
+
+<div class="history-row">
+<span>Madikeri</span>
+<button>✕</button>
+</div>
+
+</div>
+
+</aside>
+
+<!-- ================= CENTER ================= -->
+<main class="main">
+
+<!-- Main Weather Card -->
 <div class="weather-card">
-<div class="weather-info">
-<h2 id="city-name">--</h2>
-<p>Temperature: <span id="temp">--</span></p>
-<p>Wind: <span id="wind">--</span></p>
-<p>Humidity: <span id="humidity">--</span></p>
-</div>
-<img id="weather-icon">
+
+<div class="weather-left">
+
+<p id="dateText">
+--
+</p>
+
+<h2 id="city-name">
+--
+</h2>
+
+<h1 id="temp">
+--
+</h1>
+
+<p id="desc">
+--
+</p>
+
+<p>
+Feels like <span id="feels">--</span>
+</p>
+
 </div>
 
-<div class="aqi-card">
-<h3>Air Quality</h3>
-<p id="aqi">Air quality info will appear here</p>
+<div class="weather-icon-wrap">
+
+<img
+id="weather-icon"
+src=""
+alt="Weather Icon">
+
 </div>
 
-<h2 class="forecast-title">5 Day Forecast</h2>
-<div class="forecast"></div>
+<div class="weather-right">
+
+<p>🌬 <span id="wind">--</span></p>
+<p>💧 <span id="humidity">--</span></p>
+<p>🧭 <span id="pressure">--</span></p>
+<p>👁 <span id="visibility">--</span></p>
+<p>🌅 <span id="sunrise">--</span></p>
+<p>🌇 <span id="sunset">--</span></p>
 
 </div>
+
+</div>
+
+<!-- Mini Cards -->
+<div class="mini-grid">
+
+<div class="mini-card">
+
+<h4 id="aqiHead">
+Air Quality
+</h4>
+
+<p id="aqi">
+--
+</p>
+
+</div>
+
+<div class="mini-card">
+
+<h4 id="riseHead">
+Sunrise
+</h4>
+
+<p id="sunriseMini">
+--:--
+</p>
+
+</div>
+
+<div class="mini-card">
+
+<h4 id="setHead">
+Sunset
+</h4>
+
+<p id="sunsetMini">
+--:--
+</p>
+
+</div>
+
+<div class="mini-card">
+
+<h4 id="uvHead">
+UV Index
+</h4>
+
+<p id="uvIndex">
+--
+</p>
+
+</div>
+
+</div>
+
+<!-- 5 Day Forecast -->
+<section class="forecast-section">
+
+<h3 id="forecastHead">
+5 Day Forecast
+</h3>
+
+<div class="forecast" id="forecastContainer">
+
+<div class="forecast-card">--</div>
+<div class="forecast-card">--</div>
+<div class="forecast-card">--</div>
+<div class="forecast-card">--</div>
+<div class="forecast-card">--</div>
+
+</div>
+
+</section>
+
+</main>
+
+<!-- ================= RIGHT PANEL ================= -->
+<aside class="right-panel">
+
+<!-- Alerts -->
+<div class="card alerts-card" id="alertsBox">
+
+<h3 id="alertHead">
+Alerts
+</h3>
+
+<p>No data</p>
+<p>No data</p>
+<p>No data</p>
+
+</div>
+
+<!-- Map -->
+<div class="card map-card">
+
+<h3 id="mapHead">
+Weather Map
+</h3>
+
+<div id="mapBox"></div>
+
+</div>
+
+<!-- Highlights -->
+<div class="card highlight-card" id="highlightsBox">
+
+<h3 id="highlightHead">
+Today's Highlights
+</h3>
+
+<p>Max Temp --</p>
+<p>Min Temp --</p>
+<p>Humidity --</p>
+<p>Wind --</p>
+
+</div>
+
+</aside>
+
 </div>
 
 </body>
